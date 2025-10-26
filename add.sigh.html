@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Business Sign Up</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <form class="form-card" id="business-signup" novalidate>
+      <h1 class="title">Business Sign Up</h1>
+
+      <p class="subtitle">Create an account for your business</p>
+
+      <div class="row">
+        <label for="business-name">Business name</label>
+        <input id="business-name" name="businessName" type="text" required minlength="2" placeholder="e.g. Acme Ltd" />
+      </div>
+
+      <div class="row">
+        <label for="business-type">Business type</label>
+        <select id="business-type" name="businessType" required>
+          <option value="">Select type</option>
+          <option>Retail</option>
+          <option>Services</option>
+          <option>Manufacturing</option>
+          <option>Freelance</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="two-col">
+        <div class="row">
+          <label for="email">Business email</label>
+          <input id="email" name="email" type="email" required placeholder="you@business.com" />
+        </div>
+
+        <div class="row">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" pattern="^\+?[0-9\s\-]{7,20}$" placeholder="+254 7xx xxx xxx" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="address">Business address</label>
+        <input id="address" name="address" type="text" placeholder="Street, City, Country" />
+      </div>
+
+      <div class="two-col">
+        <div class="row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="8" placeholder="At least 8 characters" />
+        </div>
+
+        <div class="row">
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" required minlength="8" placeholder="Repeat password" />
+        </div>
+      </div>
+
+      <div class="row checkbox-row">
+        <input id="terms" name="terms" type="checkbox" required />
+        <label for="terms" class="inline">I agree to the <a href="#" target="_blank">terms & conditions</a></label>
+      </div>
+
+      <div class="row">
+        <button type="submit" class="btn">Create account</button>
+      </div>
+
+      <p class="form-footer">Already registered? <a href="#">Sign in</a></p>
+    </form>
+  </main>
+
+  <script>
+    // Simple client-side check for matching passwords and better UX
+    const form = document.getElementById('business-signup');
+    form.addEventListener('submit', function (e) {
+      const pwd = document.getElementById('password');
+      const cpwd = document.getElementById('confirm-password');
+
+      // reset built-in validity messages
+      cpwd.setCustomValidity('');
+
+      if (pwd.value !== cpwd.value) {
+        cpwd.setCustomValidity('Passwords do not match');
+        cpwd.reportValidity();
+        e.preventDefault();
+        return;
+      }
+
+      // Normally you'd send data to server here.
+      // For demo, prevent actual submission and show a simple alert.
+      e.preventDefault();
+      alert('Form validated — submit to your server from here.');
+    });
+  </script>
+</body>
+</html>
